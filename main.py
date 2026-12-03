@@ -46,6 +46,9 @@ def main() -> int:
     with open(tmp, "wb") as f:
         f.write(data)
     os.replace(tmp, path)
+    # The grader reads /output as a different user, so the file must be
+    # world-readable (mode 0644) by the time the program exits.
+    os.chmod(path, 0o644)
 
     with open(path, "rb") as f:
         if f.read() != data:
